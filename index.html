@@ -29,8 +29,8 @@ body{display:flex;align-items:center;justify-content:center;text-align:center;pa
   <div class="tt">Full Campaign</div>
   <p class="desc">Flashlight battery · Breaker trips · 7-level Riverside Apartments</p>
   <div class="btn" id="playBtn" role="button" aria-label="Play">▶ PLAY</div>
-  <div class="hint">Tap PLAY to load the new build</div>
-  <div class="ver">Loads Index.HTML.txt</div>
+  <div class="hint">Tap PLAY to load the fixed build</div>
+  <div class="ver">Loads Index.html.txt</div>
 </div>
 
 <div id="boot">
@@ -88,8 +88,8 @@ body{display:flex;align-items:center;justify-content:center;text-align:center;pa
     fill.style.width = '12%';
     msg.textContent = 'Loading game…';
 
-    // Exact filename you uploaded
-    var url = 'Index.HTML.txt?t=' + Date.now();
+    // New fixed file you just uploaded
+    var url = 'Index.html.txt?t=' + Date.now();
     fetch(url).then(function (r) {
       if (!r.ok) throw new Error('Download failed (' + r.status + ')');
       fill.style.width = '55%';
