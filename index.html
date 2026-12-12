@@ -77,6 +77,33 @@ body{display:flex;align-items:center;justify-content:center;text-align:center;pa
     retryBtn.style.display = 'flex';
   }
 
+  function extractGame(html) {
+    // Strip the outer attachment wrapper if present and keep only the real game HTML
+    var markers = ['<!DOCTYPE html>', '<!doctype html>'];
+    var pos = -1;
+    for (var i = 0; i < markers.length; i++) {
+      var p = html.indexOf(markers[i]);
+      if (p >= 0) {
+        // Prefer the second occurrence if the first is a tiny wrapper
+        var p2 = html.indexOf(markers[i], p + 1);
+        if (p2 > 0) pos = p2;
+        else pos = p;
+        break;
+      }
+    }
+    if (pos < 0) {
+      // Fallback: look for the real title
+      var t = html.indexOf('Dead Harvest v');
+      if (t > 0) {
+        var start = html.lastIndexOf('<!DOCTYPE', t);
+        if (start < 0) start = html.lastIndexOf('<!doctype', t);
+        if (start >= 0) pos = start;
+      }
+    }
+    if (pos > 0) html = html.slice(pos);
+    return html;
+  }
+
   function startGame() {
     if (busy) return;
     busy = true;
@@ -88,7 +115,6 @@ body{display:flex;align-items:center;justify-content:center;text-align:center;pa
     fill.style.width = '12%';
     msg.textContent = 'Loading game…';
 
-    // New fixed file you just uploaded
     var url = 'Index.html.txt?t=' + Date.now();
     fetch(url).then(function (r) {
       if (!r.ok) throw new Error('Download failed (' + r.status + ')');
@@ -96,6 +122,7 @@ body{display:flex;align-items:center;justify-content:center;text-align:center;pa
       msg.textContent = 'Starting…';
       return r.text();
     }).then(function (html) {
+      html = extractGame(html);
       if (!html || html.indexOf('<html') === -1) throw new Error('Game file invalid');
       fill.style.width = '100%';
       document.open();
